@@ -18,3 +18,4 @@
 16. Real-Debrid card behind the RD chip (downloads, API and addon latency).
 17. Direct play from the RD card: finished download > file list > Real-Debrid unrestrict > Just Player (VLC fallback). Players installed from the developers' signed APKs.
 18. Release prep: the guided installer asks for up to 2 PC chips and the Real-Debrid chip (stored in git-ignored `launcher/local.config.txt`, patched into a copy of `res/` at build time); `build.ps1 -Demo` builds a screenshot version with invented data; the privacy checker also refuses stray images and the local config; screenshots and a comparison with upstream tv-home in `docs/img/`.
+19. Startup-time chart (`docs/img/cold-start.png`) and README section, from the measurements in `docs/FIRMWARE-NOTES.md`.

@@ -20,6 +20,12 @@ tv-home is the best starting point if you want a clean Apple TV style home fast.
 
 ![What you get: Real-Debrid card, direct play, network card, PC and input chips](docs/img/features.jpg)
 
+## Startup times
+
+Cold start in milliseconds on a 2 GB Philips TPM191E, before and after the tuning pass (animation scale 0.25, cached-process cap 10, launcher compiled ahead of time). Every step is reversible with `scripts\restore\restore-perf.ps1`.
+
+![Cold start before and after tuning: Home screen 885 to 556 ms, YouTube 1990 to 1590 ms, Jellyfin 1248 to 768 ms, Steam Link 703 to 484 ms](docs/img/cold-start.png)
+
 ## What you get
 
 - **Launcher**: dock of your favourite apps over rotating nature wallpapers, an "all apps" drawer, a focus ring that stays fast.

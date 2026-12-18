@@ -4,10 +4,15 @@
     android:versionCode="1"
     android:versionName="1.0">
 
+    <!-- Ping chip: one TCP connect to 1.1.1.1:443 every few seconds while Home is visible. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Android 11 only reveals the Wi-Fi name to apps holding location; granted over ADB at install. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Granted over adb by build.ps1: lets Home re-add its own media listener, which the system strips at every boot. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
 
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -17,8 +22,7 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
         </intent>
-        <package android:name="com.tcl.tv" />
-        <package android:name="com.tcl.suspension" />
+        <package android:name="org.droidtv.playtv" />
     </queries>
 
     <application
@@ -44,5 +48,26 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <!-- Presses Home when the TV firmware auto-opens the tuner after boot / wake. Enabled by build.ps1 over adb. -->
+        <service
+            android:name=".HomeGuard"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/homeguard" />
+        </service>
+        <!-- Lets the Spotify chip see what is playing; reads no notifications. Enabled by build.ps1 over adb. -->
+        <service
+            android:name=".MediaListener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>

@@ -1,0 +1,4 @@
+# Soft OTA freeze: pair with `settings put global ota_disable_automatic_update 1` (debloat.ps1 does both).
+# Google's own OTA components cannot be disabled from adb shell, so this blocks the vendor path and the auto-update flag only.
+org.droidtv.oad
+com.easy.oad

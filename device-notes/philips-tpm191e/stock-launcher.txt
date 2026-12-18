@@ -1,0 +1,4 @@
+# ONLY after the custom launcher is installed and set as Home (build.ps1 -Install). The Philips firmware keeps routing Home
+# to the stock launcher while it is enabled, even when another app holds the HOME role.
+# Roll back with scripts\restore\restore-stock-launcher.ps1.
+com.google.android.tvlauncher

@@ -1,0 +1,17 @@
+# UK Freeview Play catch-up apps. Only relevant (and only worth disabling) on UK sets.
+org.droidtv.freeviewplayers
+uk.co.freeview.amc_catchup
+uk.co.freeview.amc_horror
+uk.co.freeview.bbc
+uk.co.freeview.bbc_sounds
+uk.co.freeview.ch4_vod
+uk.co.freeview.ch5
+uk.co.freeview.explore
+uk.co.freeview.fvpconfigauth
+uk.co.freeview.itv
+uk.co.freeview.mdsclient
+uk.co.freeview.onnow
+uk.co.freeview.sony_kids_vod
+uk.co.freeview.stv
+uk.co.freeview.tifbridge
+uk.co.freeview.uktv

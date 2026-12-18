@@ -1,0 +1,5 @@
+# Personal-choice items. Review before applying.
+com.netflix.ninja                        # Netflix
+com.apple.atve.androidtv.appletv         # Apple TV
+com.zappntv                              # 7TV
+com.google.android.katniss               # voice search / assistant on the remote: disabling it removes the mic button's function

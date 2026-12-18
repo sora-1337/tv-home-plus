@@ -1,0 +1,25 @@
+# Philips TPM191E (Android TV 12): packages disabled with `pm disable-user --user 0` (reversible, never uninstalled).
+# Telemetry, vendor storefronts, recommendation rows, ambient/cast helpers. Safe for the launcher in this repo.
+android.autoinstalls.config.tpv.device   # vendor auto-install of promoted apps
+com.google.android.apps.mediashell
+com.google.android.backdrop              # ambient screensaver
+com.google.android.feedback
+com.google.android.play.games
+com.google.android.tvrecommendations     # Google TV home rows (our launcher replaces the home screen)
+com.google.android.videos
+com.google.android.youtube.tvmusic
+com.phorus.playfi.softap                 # PlayFi multiroom
+# com.phorus.playfi.tv                   # Philips re-enables this one at every boot; it is simply hidden in the launcher (config.xml hidden_apps)
+com.vewd.core.browserui
+org.droidtv.amazonalexa
+org.droidtv.demome
+org.droidtv.dropboxprovider
+org.droidtv.fastip                       # crash-looped on a missing terms-of-use screen
+org.droidtv.nettv.market
+org.droidtv.nettvapps
+org.droidtv.nettvbrowser
+org.droidtv.nettvrecommender
+org.droidtv.nettvregistration
+org.droidtv.recommendation
+org.droidtv.sticker
+org.droidtv.usagelogger                  # usage logging / telemetry

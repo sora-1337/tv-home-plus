@@ -1,34 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Launcher settings. Edit, then run launcher/build-and-install.sh.
-  Package names: tools/venv/bin/python -I tools/tv.py 'pm list packages'
+  Launcher settings for the Philips TPM191E. Edit, then run build.ps1 -Install.
+  Package names: adb shell pm list packages
 -->
 <resources>
     <!-- Dock apps, left to right. Apps that aren't installed are skipped. -->
     <string-array name="dock_apps">
-        <item>com.apple.atve.androidtv.appletv</item>
         <item>com.google.android.youtube.tv</item>
-        <item>in.startv.hotstar</item>
-        <item>com.netflix.ninja</item>
-        <item>com.amazon.amazonvideo.livingroom</item>
+        <item>com.stremio.one</item>
+        <item>com.spotify.tv.android</item>
+        <item>org.jellyfin.androidtv</item>
+        <item>com.valvesoftware.steamlink</item>
+        <item>tv.twitch.android.app</item>
     </string-array>
 
     <!-- Never shown as tiles: system helpers, and the Live TV app (it's in the Inputs menu). -->
     <string-array name="hidden_apps">
-        <item>com.tcl.tv</item>
-        <item>com.tcl.suspension</item>
-        <item>com.tcl.t_solo</item>
-        <item>com.tcl.dashboard</item>
+        <item>org.droidtv.playtv</item>
+        <item>org.droidtv.eum</item>
+        <item>com.phorus.playfi.tv</item>
     </string-array>
 
-    <!-- The TV's Live TV / tuner app, listed last in the Inputs menu. Empty to leave it out.
-         Common ones: com.tcl.tv (TCL), com.mediatek.wwtv.tvcenter (Xiaomi, many MediaTek sets),
-         com.google.android.tv (Google Live Channels), com.sony.dtv.tvx (Sony). -->
-    <string name="live_tv_package" translatable="false">com.tcl.tv</string>
+    <!-- The TV's Live TV / tuner app, listed last in the Inputs menu. -->
+    <string name="live_tv_package" translatable="false">org.droidtv.playtv</string>
 
     <!-- The manufacturer's own source picker, used if switching to an input directly fails. -->
-    <string name="input_picker_package" translatable="false">com.tcl.suspension</string>
+    <string name="input_picker_package" translatable="false">org.droidtv.playtv</string>
+
+    <!-- Optional PC chips (at most 2): one <item>Name|ip|mac</item> each, e.g. Gaming PC|192.168.1.50|AA:BB:CC:DD:EE:FF.
+         A chip is grey when the PC is off, amber when it is on, green when Steam is running; OK on a PC that is off sends Wake-on-LAN, on a running one opens Steam Link.
+         Leave this empty here: scripts\install.ps1 (or launcher\local.config.txt, which git ignores) fills it in at build time, so real addresses never land in version control. -->
+    <string-array name="pcs">
+    </string-array>
+
+    <!-- Real-Debrid chip and card. launcher\local.config.txt can switch it off (rd=off) at build time. -->
+    <bool name="show_rd">true</bool>
+
+    <!-- Screenshot build only (build.ps1 -Demo): fake PCs, downloads, track and addresses. Never set by hand. -->
+    <bool name="demo_mode">false</bool>
 
     <!-- Tiles per row in the grid. -->
     <integer name="columns">5</integer>
+    <string name="homeguard_desc" translatable="false">Opens the home screen instead of the TV tuner right after the TV starts or wakes.</string>
 </resources>

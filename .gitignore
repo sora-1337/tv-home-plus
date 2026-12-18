@@ -1,12 +1,25 @@
-# Private to your machine / your TV
-tools/venv/
-tools/adbkey/
-tools/.tv_host
-launcher/debug.keystore
-backup/
-shots/
-
-# Build output
+# build output
 launcher/build/
-.DS_Store
-__pycache__/
+*.apk
+*.dex
+# signing keys: generate your own, never publish
+*.keystore
+*.jks
+# secrets and local config (written by scripts\install.ps1: PC names/addresses stay on this machine)
+launcher/local.config.txt
+rd_token.txt
+*.local.*
+.env
+# device state dumps and captures can contain addresses, serials, account names
+screenshots/
+device-notes/**/before-*.txt
+*.png
+!launcher/res/**/*.png
+!docs/img/*.png
+dumpsys*.txt
+all-packages*.txt
+third-party*.txt
+# downloaded toolchain
+sdk/
+downloads/
+*.zip
